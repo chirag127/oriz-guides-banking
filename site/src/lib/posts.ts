@@ -121,3 +121,18 @@ export function paginate<T>(items: readonly T[], page: number, size: number): Pa
   const current = Math.min(Math.max(1, page), pages);
   return { items: items.slice((current - 1) * size, current * size), page: current, pages };
 }
+
+/** Checklist items taken from the post's own first checklist-style section (bullets or numbered items). */
+export function checklistFrom(body: string, limit = 8): string[] {
+  const lines = body.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^#{2,3} .*(checklist|step by step|before you|what to do)/i.test(l));
+  if (start < 0) return [];
+  const items: string[] = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^#{1,3} /.test(line)) break;
+    const m = line.match(/^(?:[-*]|\d+\.)\s+(?:\[[ x]\]\s+)?(.+)$/);
+    if (m?.[1]) items.push(m[1].replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim());
+    if (items.length >= limit) break;
+  }
+  return items;
+}
