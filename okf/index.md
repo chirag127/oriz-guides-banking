@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz blog banking knowledge
 description: Content layout, frontmatter, site architecture, migration state and decisions for the banking, credit and insurance blog hub (oriz.in/blog/banking/).
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz blog banking knowledge
