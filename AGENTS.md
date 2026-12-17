@@ -16,7 +16,7 @@ The banking, credit and insurance blog hub at `oriz.in/blog/banking/`. Read `okf
 
 - Astro 7 static site, `output: static`, `base: /blog/banking`, `trailingSlash: always`. Build with npm: `npm install --legacy-peer-deps && npm run build` (output in `dist/`).
 - Posts are MDX in `content/<category>/<subcategory>/<slug>.mdx`, compiled at build time with `@mdx-js/mdx` (`lib/mdx.ts`).
-- Shell and tokens from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to ../oriz-kit). Look copies oriz-finance: full width, left sidebar, card grid, 18px reading text.
+- Shell and tokens from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to ../../../../../../oriz-misc/subs/oriz-kit). Look copies oriz-finance: full width, left sidebar, card grid, 18px reading text.
 - Post TOC sits in the left sidebar. Charts (recharts) and Mermaid load lazily from `src/scripts/enhance.ts`. Search is Pagefind.
 - Hosted as an assets-only Cloudflare Worker (`wrangler.jsonc`, `assets.base_path` `/blog/banking`). Previews on workers.dev only.
 
